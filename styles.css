@@ -1,0 +1,85 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+#card {
+  position: absolute;
+  width: auto;
+  height: auto;
+  display: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  object-fit: contain;
+  transform-origin: center;
+}
+
+#card.is-visible {
+  display: block;
+}
+
+#select-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  z-index: 5;
+}
+
+#select-overlay button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#select-overlay.is-hidden {
+  display: none;
+}
+
+#select-overlay button:focus,
+#select-overlay button:focus-visible,
+#select-overlay button:active {
+  outline: none;
+}
+
+body.is-landscape #stage {
+  visibility: hidden;
+}
+
+body.is-landscape #select-overlay {
+  display: none;
+}
